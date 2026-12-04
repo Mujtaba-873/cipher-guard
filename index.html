@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CipherGuard | Password Security Tool</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <span class="logo">CG</span>
+        <div>
+            <h1>CipherGuard</h1>
+            <p>Analyze. Generate. Protect.</p>
+        </div>
+    </div>
+    <span class="privacy-badge">Local Processing</span>
+</header>
+
+<main class="container">
+
+    <div class="intro">
+        <h2>Password Security Toolkit</h2>
+        <p>
+            Analyze password patterns and generate
+            secure random passwords.
+        </p>
+    </div>
+
+    <div class="layout">
+
+        <!-- Password Analyzer -->
+
+        <section class="card">
+
+            <h2>Password Analyzer</h2>
+
+            <p class="subtitle">
+                Check the strength of a sample password.
+            </p>
+
+            <label for="password">Enter sample password</label>
+
+            <div class="input-group">
+                <input type="password"
+                       id="password"
+                       placeholder="Enter sample password"
+                       autocomplete="off"
+                       spellcheck="false">
+
+                <button id="toggleBtn"
+                        onclick="togglePassword()">
+                    Show
+                </button>
+            </div>
+
+            <div class="strength-heading">
+                <span>Password Assessment</span>
+                <strong id="strengthText">Not entered</strong>
+            </div>
+
+            <div class="progress">
+                <div id="strengthBar"></div>
+            </div>
+
+            <h3>Security Checks</h3>
+
+            <ul class="checks">
+                <li id="lengthCheck">
+                    At least 16 characters
+                </li>
+                <li id="upperCheck">
+                    Uppercase letters
+                </li>
+                <li id="lowerCheck">
+                    Lowercase letters
+                </li>
+                <li id="numberCheck">
+                    Numbers
+                </li>
+                <li id="symbolCheck">
+                    Special characters
+                </li>
+                <li id="patternCheck">
+                    No obvious common patterns
+                </li>
+            </ul>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <p>Characters</p>
+                    <h2 id="charCount">0</h2>
+                </div>
+
+                <div class="stat">
+                    <p>Checks Passed</p>
+                    <h2 id="score">0/6</h2>
+                </div>
+
+            </div>
+
+            <div class="recommendation">
+                <h3>Recommendations</h3>
+                <ul id="recommendations">
+                    <li>Enter a sample password to begin.</li>
+                </ul>
+            </div>
+
+            <button class="secondary"
+                    onclick="clearPassword()">
+                Clear Password
+            </button>
+
+        </section>
+
+
+        <!-- Password Generator -->
+
+        <section class="card">
+
+            <h2>Password Generator</h2>
+
+            <p class="subtitle">
+                Generate random passwords using
+                the Web Crypto API.
+            </p>
+
+            <div class="generated-box">
+                <input type="text"
+                       id="generatedPassword"
+                       placeholder="Generated password"
+                       readonly
+                       spellcheck="false"
+                       autocomplete="off">
+
+                <button onclick="copyPassword()">
+                    Copy
+                </button>
+            </div>
+
+            <div class="range-heading">
+                <label for="passwordLength">
+                    Password Length
+                </label>
+
+                <strong id="lengthValue">16</strong>
+            </div>
+
+            <input type="range"
+                   id="passwordLength"
+                   min="8"
+                   max="64"
+                   value="16">
+
+            <h3>Character Options</h3>
+
+            <div class="options">
+
+                <label>
+                    <input type="checkbox"
+                           id="uppercase" checked>
+                    Uppercase Letters (A-Z)
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                           id="lowercase" checked>
+                    Lowercase Letters (a-z)
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                           id="numbers" checked>
+                    Numbers (0-9)
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                           id="symbols" checked>
+                    Special Characters
+                </label>
+
+            </div>
+
+            <button class="generate-btn"
+                    onclick="generatePassword()">
+                Generate Password
+            </button>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <p>Estimated Entropy</p>
+                    <h2 id="entropy">--</h2>
+                </div>
+
+                <div class="stat">
+                    <p>Random Source</p>
+                    <h2 class="small-text">Web Crypto</h2>
+                </div>
+
+            </div>
+
+            <button class="secondary"
+                    onclick="analyzeGenerated()">
+                Analyze Generated Password
+            </button>
+
+            <p id="message" role="status"></p>
+
+        </section>
+
+    </div>
+
+    <section class="card information">
+
+        <h2>Security & Privacy</h2>
+
+        <p>
+            CipherGuard performs password analysis
+            and generation locally inside your browser.
+            Passwords are not saved or sent to a server
+            by this application.
+        </p>
+
+        <p>
+            This is an educational security tool.
+            Its assessment is based on simple rules
+            and does not guarantee password security.
+            Use fictional passwords for testing.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>CipherGuard &copy; 2026</p>
+    <p>Developed by Mujtaba Shah | B.Tech CSE</p>
+    <p>Central University of Kashmir</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
